@@ -1,36 +1,149 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Syed Zeeshan Mehdi — Portfolio
 
-## Getting Started
+A premium, Awwwards-level personal portfolio built with cutting-edge web technologies. Features a dark luxury theme, 3D animations, glassmorphism, and cinematic interactions.
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=flat-square&logo=typescript)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?style=flat-square&logo=tailwind-css)
+![Three.js](https://img.shields.io/badge/Three.js-R3F-black?style=flat-square&logo=three.js)
+
+## ✨ Features
+
+- **3D Hero Scene** — Floating geometry, particle fields, and dynamic lighting
+- **Dark Luxury Theme** — Glassmorphism, aurora gradients, and neumorphism
+- **Cinematic Animations** — Framer Motion, GSAP, scroll-triggered reveals
+- **Custom Cursor** — Dot + glow trail with hover scaling
+- **Magnetic Buttons** — Spring-physics cursor-following buttons
+- **3D Tilt Cards** — Perspective transforms on mouse movement
+- **Responsive Design** — Mobile-first, works on all devices
+- **SEO Optimized** — Schema.org, Open Graph, sitemap, robots.txt
+- **Performance** — Lazy loading, code splitting, optimized imports
+
+## 🛠️ Tech Stack
+
+| Category | Technologies |
+|----------|-------------|
+| Framework | Next.js 16 (App Router) |
+| Language | TypeScript |
+| Styling | Tailwind CSS v4 |
+| 3D | React Three Fiber + Three.js + Drei |
+| Animation | Framer Motion |
+| Icons | Lucide React + React Icons |
+| Utilities | clsx + tailwind-merge |
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 18+
+- npm or yarn
+
+### Installation
 
 ```bash
+# Clone the repository
+git clone https://github.com/zeeshan-rgb/portfolio.git
+
+# Navigate to the project
+cd portfolio
+
+# Install dependencies
+npm install
+
+# Start the development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## 📁 Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/                 # Next.js App Router
+│   ├── layout.tsx       # Root layout with fonts & SEO
+│   ├── page.tsx         # Main page (all sections)
+│   ├── globals.css      # Design system & custom CSS
+│   ├── sitemap.ts       # Dynamic sitemap
+│   └── robots.ts        # Robots configuration
+├── components/
+│   ├── 3d/              # Three.js / R3F components
+│   │   ├── HeroScene.tsx
+│   │   ├── FloatingGeometry.tsx
+│   │   └── ParticleField.tsx
+│   ├── layout/          # Layout components
+│   │   ├── Navbar.tsx
+│   │   ├── Footer.tsx
+│   │   ├── PageLoader.tsx
+│   │   ├── ScrollProgress.tsx
+│   │   └── CustomCursor.tsx
+│   └── ui/              # Reusable UI components
+│       ├── MagneticButton.tsx
+│       ├── GlassCard.tsx
+│       ├── SectionHeading.tsx
+│       ├── AnimatedCounter.tsx
+│       ├── TiltCard.tsx
+│       └── Badge.tsx
+├── sections/            # Page sections
+│   ├── Hero.tsx
+│   ├── About.tsx
+│   ├── Skills.tsx
+│   ├── Clients.tsx
+│   ├── Projects.tsx
+│   ├── Experience.tsx
+│   ├── Certifications.tsx
+│   ├── Education.tsx
+│   ├── Achievements.tsx
+│   ├── GitHub.tsx
+│   ├── Blog.tsx
+│   ├── Testimonials.tsx
+│   └── Contact.tsx
+├── hooks/               # Custom React hooks
+│   ├── useMousePosition.ts
+│   ├── useScrollProgress.ts
+│   └── useMagnetic.ts
+├── lib/                 # Utilities
+│   ├── utils.ts
+│   └── animations.ts
+└── data/                # Static content data
+    ├── personal.ts
+    ├── skills.ts
+    ├── clients.ts
+    ├── projects.ts
+    └── experience.ts
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🎨 Customization
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+All personal content is stored in `src/data/` files:
+- **personal.ts** — Name, bio, contact info, social links
+- **skills.ts** — Skill categories and individual skills
+- **clients.ts** — Enterprise client engagements
+- **projects.ts** — Featured project showcases
+- **experience.ts** — Work history, education, certifications, achievements
 
-## Deploy on Vercel
+## 🌐 Deployment (Vercel)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Push to GitHub
+2. Import project in [Vercel](https://vercel.com)
+3. Vercel auto-detects Next.js — click **Deploy**
+4. Set your custom domain (optional)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Environment Variables
+
+No environment variables required for the base portfolio.
+
+## 📄 License
+
+MIT License — feel free to use this as a template for your own portfolio.
+
+---
+
+Built with ❤️ by Syed Zeeshan Mehdi
