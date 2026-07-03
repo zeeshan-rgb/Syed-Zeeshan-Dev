@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { Inter, Outfit, JetBrains_Mono } from "next/font/google";
+import { SceneBackdrop } from "@/components/layout/SceneBackdrop";
+import { AppChrome } from "@/components/layout/AppChrome";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
 
 const inter = Inter({
@@ -101,7 +105,11 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${outfit.variable} ${jetbrainsMono.variable} antialiased noise-overlay`}
       >
+        <SceneBackdrop />
+        <AppChrome />
+        <Navbar />
         {children}
+        <Footer />
       </body>
     </html>
   );

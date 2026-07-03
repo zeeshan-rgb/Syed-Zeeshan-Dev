@@ -1,45 +1,32 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { navItems } from "@/data/personal";
 import { cn } from "@/lib/utils";
 import { Menu, X } from "lucide-react";
 
 export function Navbar() {
-  const [activeSection, setActiveSection] = useState("home");
+  const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-
-      // Determine active section
-      const sections = navItems.map((item) => item.href.replace("#", ""));
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = document.getElementById(sections[i]);
-        if (section) {
-          const rect = section.getBoundingClientRect();
-          if (rect.top <= 150) {
-            setActiveSection(sections[i]);
-            break;
-          }
-        }
-      }
-    };
-
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const scrollTo = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+  // Close the mobile menu whenever the route changes
+  useEffect(() => {
     setIsMobileOpen(false);
-  };
+  }, [pathname]);
+
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
     <>
@@ -57,17 +44,17 @@ export function Navbar() {
         )}
       >
         {navItems.map((item) => (
-          <button
+          <Link
             key={item.name}
-            onClick={() => scrollTo(item.href)}
+            href={item.href}
             className={cn(
               "relative px-4 py-2 text-sm font-medium rounded-xl transition-colors duration-300 cursor-pointer",
-              activeSection === item.href.replace("#", "")
+              isActive(item.href)
                 ? "text-white"
                 : "text-white/50 hover:text-white/80"
             )}
           >
-            {activeSection === item.href.replace("#", "") && (
+            {isActive(item.href) && (
               <motion.div
                 layoutId="activeNav"
                 className="absolute inset-0 bg-white/10 rounded-xl"
@@ -75,7 +62,7 @@ export function Navbar() {
               />
             )}
             <span className="relative z-10">{item.name}</span>
-          </button>
+          </Link>
         ))}
       </motion.nav>
 
@@ -85,6 +72,8 @@ export function Navbar() {
         animate={{ opacity: 1 }}
         transition={{ delay: 0.5 }}
         onClick={() => setIsMobileOpen(!isMobileOpen)}
+        aria-label={isMobileOpen ? "Close menu" : "Open menu"}
+        aria-expanded={isMobileOpen}
         className={cn(
           "fixed top-4 right-4 z-50 md:hidden p-3 rounded-xl cursor-pointer",
           "glass-strong"
@@ -119,21 +108,25 @@ export function Navbar() {
             >
               <div className="flex flex-col gap-2">
                 {navItems.map((item, index) => (
-                  <motion.button
+                  <motion.div
                     key={item.name}
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: index * 0.05 }}
-                    onClick={() => scrollTo(item.href)}
-                    className={cn(
-                      "text-left px-4 py-3 rounded-xl text-lg font-medium transition-colors cursor-pointer",
-                      activeSection === item.href.replace("#", "")
-                        ? "text-white bg-white/10"
-                        : "text-white/50 hover:text-white hover:bg-white/5"
-                    )}
                   >
-                    {item.name}
-                  </motion.button>
+                    <Link
+                      href={item.href}
+                      onClick={() => setIsMobileOpen(false)}
+                      className={cn(
+                        "block text-left px-4 py-3 rounded-xl text-lg font-medium transition-colors cursor-pointer",
+                        isActive(item.href)
+                          ? "text-white bg-white/10"
+                          : "text-white/50 hover:text-white hover:bg-white/5"
+                      )}
+                    >
+                      {item.name}
+                    </Link>
+                  </motion.div>
                 ))}
               </div>
             </motion.div>

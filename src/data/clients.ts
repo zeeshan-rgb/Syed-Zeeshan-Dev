@@ -14,6 +14,7 @@ export const clients: ClientEngagement[] = [
   {
     id: 1,
     company: "BRP",
+    logo: "/logos/brp.png",
     industry: "Automotive & Powersports",
     duration: "10 Months",
     mode: "Contract",
@@ -43,6 +44,7 @@ export const clients: ClientEngagement[] = [
   {
     id: 2,
     company: "Elekta",
+    logo: "/logos/elekta.png",
     industry: "Medical Technology",
     duration: "2 Weeks",
     mode: "On-site",
@@ -58,6 +60,7 @@ export const clients: ClientEngagement[] = [
   {
     id: 3,
     company: "Tata Motors",
+    logo: "/logos/tata-motors.png",
     industry: "Automotive Manufacturing",
     duration: "1 Month",
     mode: "On-site",
@@ -73,6 +76,7 @@ export const clients: ClientEngagement[] = [
   {
     id: 4,
     company: "Tata AutoComp Systems",
+    logo: "/logos/tata-autocomp.svg",
     industry: "Automotive Components",
     duration: "3 Months",
     mode: "On-site",
@@ -91,6 +95,7 @@ export const clients: ClientEngagement[] = [
   {
     id: 5,
     company: "Larsen & Toubro (L&T)",
+    logo: "/logos/lnt.png",
     industry: "Engineering & Construction",
     duration: "1 Month (Ongoing)",
     mode: "Remote",
@@ -123,6 +128,7 @@ export const clients: ClientEngagement[] = [
   {
     id: 7,
     company: "Napino Auto & Electronics",
+    logo: "/logos/napino.png",
     industry: "Automotive Electronics",
     duration: "1 Month (Ongoing)",
     mode: "Remote",
@@ -138,6 +144,7 @@ export const clients: ClientEngagement[] = [
   {
     id: 8,
     company: "ZF Rane",
+    logo: "/logos/zf-rane.png",
     industry: "Automotive Engineering",
     duration: "2 Months",
     mode: "Remote",

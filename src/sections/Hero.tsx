@@ -1,14 +1,10 @@
 "use client";
 
-import { useEffect, useState, lazy, Suspense } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { personalInfo } from "@/data/personal";
 import { MagneticButton } from "@/components/ui/MagneticButton";
-import { ChevronDown, ArrowRight, Download } from "lucide-react";
-
-const HeroScene = lazy(() =>
-  import("@/components/3d/HeroScene").then((mod) => ({ default: mod.HeroScene }))
-);
+import { ChevronDown, ArrowRight } from "lucide-react";
 
 export function Hero() {
   const [titleIndex, setTitleIndex] = useState(0);
@@ -25,17 +21,11 @@ export function Hero() {
       id="home"
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
     >
-      {/* 3D Background */}
-      <Suspense fallback={null}>
-        <HeroScene />
-      </Suspense>
-
-      {/* Aurora gradient overlay */}
-      <div className="absolute inset-0 z-[1]">
-        <div className="absolute inset-0 bg-gradient-to-b from-dark-950/50 via-transparent to-dark-950" />
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-violet-600/10 rounded-full blur-[128px]" />
-        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-cyan-600/8 rounded-full blur-[100px]" />
-        <div className="absolute top-1/3 right-1/3 w-64 h-64 bg-purple-600/6 rounded-full blur-[96px]" />
+      {/* Aurora gradient overlay — kept subtle so the mountain backdrop reads through */}
+      <div className="absolute inset-0 z-[1] pointer-events-none">
+        <div className="absolute inset-0 bg-gradient-to-b from-dark-950/30 via-transparent to-transparent" />
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-violet-600/5 rounded-full blur-[128px]" />
+        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-cyan-600/5 rounded-full blur-[100px]" />
       </div>
 
       {/* Content */}
@@ -103,12 +93,12 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 1.9 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4"
         >
-          <MagneticButton variant="primary" size="lg" href="#projects">
+          <MagneticButton variant="primary" size="lg" href="/projects">
             View Projects
             <ArrowRight className="w-5 h-5" />
           </MagneticButton>
 
-          <MagneticButton variant="secondary" size="lg" href="#contact">
+          <MagneticButton variant="secondary" size="lg" href="/contact">
             Get In Touch
           </MagneticButton>
         </motion.div>
@@ -127,7 +117,7 @@ export function Hero() {
           className="flex flex-col items-center gap-2 cursor-pointer"
           onClick={() =>
             document
-              .getElementById("about")
+              .getElementById("explore")
               ?.scrollIntoView({ behavior: "smooth" })
           }
         >

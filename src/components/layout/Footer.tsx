@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { personalInfo, socialLinks } from "@/data/personal";
 import { navItems } from "@/data/personal";
@@ -46,13 +47,13 @@ export function Footer() {
             </h4>
             <div className="grid grid-cols-2 gap-2">
               {navItems.map((item) => (
-                <a
+                <Link
                   key={item.name}
                   href={item.href}
                   className="text-white/40 hover:text-white text-sm transition-colors duration-300"
                 >
                   {item.name}
-                </a>
+                </Link>
               ))}
             </div>
           </div>

@@ -106,10 +106,12 @@
 html {
   scroll-behavior: smooth;
   color-scheme: dark;
+  /* Fallback under the transparent body + 3D backdrop canvas */
+  background-color: var(--color-dark-950);
 }
 
 body {
-  background: var(--color-dark-950);
+  background: transparent;
   color: #e2e8f0;
   font-family: var(--font-sans);
   overflow-x: hidden;
